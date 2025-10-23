@@ -1,8 +1,8 @@
 'use client';
 
 import { createContext, useState, useEffect, ReactNode } from 'react';
-import { User } from '@/lib/types';
-import { findUserByEmail, users, updateUser, findSocietyByCode } from '@/lib/data';
+import { User, Society } from '@/lib/types';
+import { findUserByEmail, users, updateUser, createSociety as createNewSociety } from '@/lib/data';
 import { useRouter } from 'next/navigation';
 
 interface AuthContextType {
@@ -12,6 +12,7 @@ interface AuthContextType {
   logout: () => void;
   signup: (email: string) => Promise<User | null>;
   updateUserProfile: (userId: string, profileData: Partial<User>) => Promise<User | null>;
+  createSociety: (name: string) => Promise<Society | null>;
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -91,9 +92,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setLoading(false);
     return null;
   }
+  
+  const createSociety = async (name: string) => {
+    const newSociety = createNewSociety(name);
+    return newSociety;
+  }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, signup, updateUserProfile }}>
+    <AuthContext.Provider value={{ user, loading, login, logout, signup, updateUserProfile, createSociety }}>
       {children}
     </AuthContext.Provider>
   );

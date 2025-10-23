@@ -22,11 +22,14 @@ import {
 } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Edit } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { findSocietyById } from '@/lib/data';
+import { Society } from '@/lib/types';
 
 const formSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
   flatNumber: z.string().min(1, 'Flat/House number is required'),
+  mobileNumber: z.string().optional(),
 });
 
 export default function ProfilePage() {
@@ -34,14 +37,25 @@ export default function ProfilePage() {
   const { t } = useTranslation();
   const { toast } = useToast();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [society, setSociety] = useState<Society | null>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     values: {
       name: user?.name || '',
       flatNumber: user?.flatNumber || '',
+      mobileNumber: user?.mobileNumber || '',
     },
   });
+  
+  useEffect(() => {
+    if (user?.societyId) {
+        const foundSociety = findSocietyById(user.societyId);
+        if (foundSociety) {
+            setSociety(foundSociety);
+        }
+    }
+  }, [user]);
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     if (!user) return;
@@ -70,10 +84,18 @@ export default function ProfilePage() {
           <CardTitle className="pt-4 text-3xl">{user.name}</CardTitle>
           <CardDescription>{user.email}</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-6">
+        <CardContent className="space-y-4">
+            <div className="flex items-center justify-between rounded-lg border p-4">
+                <span className="text-muted-foreground">Society</span>
+                <span className="font-medium">{society?.name}</span>
+            </div>
             <div className="flex items-center justify-between rounded-lg border p-4">
                 <span className="text-muted-foreground">Flat/House No.</span>
                 <span className="font-medium">{user.flatNumber}</span>
+            </div>
+             <div className="flex items-center justify-between rounded-lg border p-4">
+                <span className="text-muted-foreground">Mobile</span>
+                <span className="font-medium">{user.mobileNumber || 'Not set'}</span>
             </div>
              <div className="flex items-center justify-between rounded-lg border p-4">
                 <span className="text-muted-foreground">{t('profile.points')}</span>
@@ -82,7 +104,7 @@ export default function ProfilePage() {
             
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
-                <Button variant="outline" className="w-full">
+                <Button variant="outline" className="w-full !mt-6">
                   <Edit className="mr-2 h-4 w-4" /> {t('profile.edit_profile')}
                 </Button>
               </DialogTrigger>
@@ -103,6 +125,11 @@ export default function ProfilePage() {
                     <Label htmlFor="flatNumber">{t('setup_profile.flat')}</Label>
                     <Input id="flatNumber" {...form.register('flatNumber')} />
                     {form.formState.errors.flatNumber && <p className="text-sm text-destructive">{form.formState.errors.flatNumber.message}</p>}
+                  </div>
+                   <div className="space-y-2">
+                    <Label htmlFor="mobileNumber">{t('setup_profile.mobile')}</Label>
+                    <Input id="mobileNumber" {...form.register('mobileNumber')} />
+                    {form.formState.errors.mobileNumber && <p className="text-sm text-destructive">{form.formState.errors.mobileNumber.message}</p>}
                   </div>
                   <DialogFooter>
                     <DialogClose asChild>

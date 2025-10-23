@@ -10,6 +10,7 @@ export let users: User[] = [
     societyId: 'S1',
     points: 150,
     language: 'en',
+    mobileNumber: '9876543210',
   },
   {
     id: '2',
@@ -20,6 +21,7 @@ export let users: User[] = [
     societyId: 'S1',
     points: 210,
     language: 'hi',
+    mobileNumber: '9876543211',
   },
   {
     id: '3',
@@ -30,6 +32,7 @@ export let users: User[] = [
     societyId: 'S1',
     points: 80,
     language: 'te',
+    mobileNumber: '9876543212',
   },
   {
     id: '4',
@@ -40,6 +43,7 @@ export let users: User[] = [
     societyId: 'S1',
     points: 300,
     language: 'en',
+    mobileNumber: '9876543213',
   },
   {
     id: '5',
@@ -50,6 +54,7 @@ export let users: User[] = [
     societyId: 'S1',
     points: 120,
     language: 'te',
+    mobileNumber: '9876543214',
   },
 ];
 
@@ -130,6 +135,7 @@ export let messages: Message[] = [
 // Mock database operations
 export const findUserByEmail = (email: string) => users.find(u => u.email === email);
 export const findUserById = (id: string) => users.find(u => u.id === id);
+export const findSocietyById = (id: string) => societies.find(s => s.id === id);
 export const findSocietyByCode = (code: string) => societies.find(s => s.inviteCode === code);
 export const getPostsForSociety = (societyId: string) => posts.filter(p => findUserById(p.requesterId)?.societyId === societyId).sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 export const getPostById = (id: string) => posts.find(p => p.id === id);
@@ -186,4 +192,14 @@ export const getUsersSortedByPoints = (societyId: string) => {
     return users
         .filter(u => u.societyId === societyId)
         .sort((a, b) => b.points - a.points);
+}
+
+export const createSociety = (name: string) => {
+    const newSociety: Society = {
+        id: `S${societies.length + 1}`,
+        name,
+        inviteCode: `${name.substring(0,4).toUpperCase()}${Math.floor(100 + Math.random() * 900)}`
+    }
+    societies.push(newSociety);
+    return newSociety;
 }

@@ -7,6 +7,7 @@ export type User = {
   societyId: string;
   points: number;
   language: 'en' | 'hi' | 'te';
+  mobileNumber?: string;
   unlockedTiers?: string[];
 };
 
