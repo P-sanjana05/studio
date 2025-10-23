@@ -18,7 +18,6 @@ import { useToast } from '@/hooks/use-toast';
 import { translateChatMessage } from '@/ai/flows/translate-chat';
 import Link from 'next/link';
 import { languages } from '@/lib/i18n';
-import { SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
 
 export default function ChatPage() {
   const params = useParams();
@@ -34,7 +33,6 @@ export default function ChatPage() {
   const [participants, setParticipants] = useState<{ [key: string]: User }>({});
   const [newMessage, setNewMessage] = useState('');
   const [isSending, setIsSending] = useState(false);
-  const { isMobile } = useSidebar();
 
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
@@ -112,9 +110,8 @@ export default function ChatPage() {
   const otherParticipant = otherParticipantId ? participants[otherParticipantId] : null;
 
   return (
-    <div className="flex h-[calc(100vh-4rem)] flex-col md:h-screen">
+    <div className="flex h-[calc(100vh-8rem)] flex-col md:h-screen">
        <header className="flex items-center gap-4 border-b bg-background p-4">
-          {isMobile && <SidebarTrigger />}
           <Button variant="ghost" size="icon" className="md:hidden" onClick={() => router.back()}>
             <ArrowLeft className="h-4 w-4" />
           </Button>

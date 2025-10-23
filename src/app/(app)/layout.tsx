@@ -13,12 +13,15 @@ import { useEffect } from 'react';
 import { Loader2 } from 'lucide-react';
 
 function AppHeader() {
-  const { isMobile, state } = useSidebar();
-  const showTrigger = isMobile || state === 'collapsed';
+  const { isMobile } = useSidebar();
+
+  if (!isMobile) {
+    return null;
+  }
 
   return (
-    <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background px-4 sm:hidden sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
-      {showTrigger && <SidebarTrigger />}
+    <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background px-4 sm:hidden">
+      <SidebarTrigger />
     </header>
   );
 }
