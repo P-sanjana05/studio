@@ -17,6 +17,7 @@ import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { translateChatMessage } from '@/ai/flows/translate-chat';
 import Link from 'next/link';
+import { languages } from '@/lib/i18n';
 
 export default function ChatPage() {
   const params = useParams();
