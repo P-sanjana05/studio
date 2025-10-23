@@ -11,6 +11,7 @@ import {
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { Loader2 } from 'lucide-react';
+import { Logo } from '@/components/Logo';
 
 function AppHeader() {
   const { isMobile } = useSidebar();
@@ -22,6 +23,9 @@ function AppHeader() {
   return (
     <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background px-4 sm:hidden">
       <SidebarTrigger />
+      <div className="flex-1">
+        <Logo />
+      </div>
     </header>
   );
 }

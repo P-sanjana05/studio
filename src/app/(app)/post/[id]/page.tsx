@@ -151,7 +151,7 @@ export default function PostDetailPage() {
             {user?.id === post.volunteerId && post.status === 'In Progress' && (
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                    <Button className="w-full md:w-auto bg-accent text-accent-foreground hover:bg-accent/90">
+                    <Button className="w-full md:w-auto bg-green-500 text-white hover:bg-green-600">
                         <CheckCircle className="mr-2 h-4 w-4" /> {t('post.mark_complete')}
                     </Button>
                 </AlertDialogTrigger>
@@ -171,9 +171,9 @@ export default function PostDetailPage() {
             )}
             
             {post.status === 'Completed' && (
-                 <Card className="bg-secondary">
+                 <Card className="bg-green-500/10 border-green-500">
                     <CardHeader>
-                        <CardTitle className="text-xl">Task Completed</CardTitle>
+                        <CardTitle className="text-xl text-green-700">Task Completed</CardTitle>
                     </CardHeader>
                     <CardContent>
                         {volunteer && <p>Thank you <strong>{volunteer.name}</strong> for your help!</p>}

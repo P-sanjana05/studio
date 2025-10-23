@@ -18,6 +18,7 @@ import { useToast } from '@/hooks/use-toast';
 import { translateChatMessage } from '@/ai/flows/translate-chat';
 import Link from 'next/link';
 import { languages } from '@/lib/i18n';
+import { SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
 
 export default function ChatPage() {
   const params = useParams();
@@ -25,6 +26,7 @@ export default function ChatPage() {
   const { user } = useAuth();
   const { t, language } = useTranslation();
   const { toast } = useToast();
+  const { isMobile } = useSidebar();
   
   const chatId = Array.isArray(params.chatId) ? params.chatId[0] : params.chatId;
 
@@ -111,10 +113,15 @@ export default function ChatPage() {
 
   return (
     <div className="flex h-[calc(100vh-8rem)] flex-col md:h-screen">
-       <header className="flex items-center gap-4 border-b bg-background p-4">
-          <Button variant="ghost" size="icon" className="md:hidden" onClick={() => router.back()}>
-            <ArrowLeft className="h-4 w-4" />
-          </Button>
+       <header className="flex items-center gap-4 border-b bg-background p-4 sticky top-14 md:top-0 bg-background z-10">
+          {isMobile ? <SidebarTrigger /> : (
+            <Button variant="ghost" size="icon" className="md:hidden" onClick={() => router.back()}>
+                <ArrowLeft className="h-4 w-4" />
+            </Button>
+          )}
+           <Button variant="ghost" size="icon" onClick={() => router.back()}>
+                <ArrowLeft className="h-4 w-4" />
+            </Button>
           {otherParticipant && (
             <Link href={`/post/${chat.postId}`} className="flex items-center gap-3">
                 <Avatar>
