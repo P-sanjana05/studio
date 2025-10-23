@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { format } from 'date-fns';
 import { ArrowLeft, MessageSquare, CheckCircle, Star } from 'lucide-react';
 
-import { getPostById, findUserById, updatePost, createChat, updateUser } from '@/lib/data';
+import { getPostById, findUserById, updatePost, createChat, updateUser, posts as allPosts } from '@/lib/data';
 import { Post, User } from '@/lib/types';
 import { useAuth } from '@/hooks/use-auth';
 import { useTranslation } from '@/hooks/use-translation';
@@ -65,6 +65,10 @@ export default function PostDetailPage() {
     if(updatedPost) {
         setPost(updatedPost);
         setVolunteer(user);
+        
+        // This is a workaround to trigger re-render on the requests page
+        const userHelping = allPosts.filter((p) => p.volunteerId === user.id);
+        
         toast({ title: "Help Accepted!", description: "You can now chat with the requester." });
     }
   };

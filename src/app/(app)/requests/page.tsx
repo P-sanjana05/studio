@@ -7,12 +7,16 @@ import { posts as allPosts } from '@/lib/data';
 import { Post } from '@/lib/types';
 import { useTranslation } from '@/hooks/use-translation';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { usePathname, useSearchParams } from 'next/navigation';
 
 export default function MyRequestsPage() {
   const { user } = useAuth();
   const { t } = useTranslation();
   const [createdPosts, setCreatedPosts] = useState<Post[]>([]);
   const [helpingPosts, setHelpingPosts] = useState<Post[]>([]);
+  // We use these to force a re-render when data changes in `lib/data.ts`
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
 
   useEffect(() => {
     if (user) {
@@ -21,7 +25,7 @@ export default function MyRequestsPage() {
       setCreatedPosts(userCreated.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()));
       setHelpingPosts(userHelping.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()));
     }
-  }, [user]);
+  }, [user, pathname, searchParams]);
 
   return (
     <div className="container mx-auto p-4 md:p-6">
