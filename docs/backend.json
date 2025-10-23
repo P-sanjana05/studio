@@ -1,0 +1,401 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user within the Neighbourly app.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "name": {
+          "type": "string",
+          "description": "User's full name."
+        },
+        "phone": {
+          "type": "string",
+          "description": "User's phone number."
+        },
+        "societyId": {
+          "type": "string",
+          "description": "Reference to Society. (Relationship: Society 1:N User)"
+        },
+        "role": {
+          "type": "string",
+          "description": "User's role within the society (e.g., member, admin)."
+        },
+        "points": {
+          "type": "number",
+          "description": "User's accumulated points for completed tasks."
+        },
+        "language": {
+          "type": "string",
+          "description": "User's preferred language (e.g., English, Hindi, Telugu)."
+        },
+        "rating": {
+          "type": "number",
+          "description": "User's average rating as a volunteer."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp of when the user was created.",
+          "format": "date-time"
+        },
+        "flatNumber": {
+          "type": "string",
+          "description": "The user's flat number."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "URL of the user's profile picture.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "phone",
+        "societyId",
+        "role",
+        "points",
+        "language",
+        "rating",
+        "createdAt"
+      ]
+    },
+    "Society": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Society",
+      "type": "object",
+      "description": "Represents a society/community within the app.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the society."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the society."
+        },
+        "inviteCode": {
+          "type": "string",
+          "description": "Invite code for joining the society."
+        },
+        "members": {
+          "type": "array",
+          "description": "References to Users. (Relationship: Society 1:N User)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp of when the society was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "inviteCode",
+        "createdAt"
+      ]
+    },
+    "Post": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Post",
+      "type": "object",
+      "description": "Represents a help request post.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the post."
+        },
+        "requesterId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Post) ID of the user who created the post."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the help request."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the help request."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category of the help request (e.g., Errand, Health, Repair, Others)."
+        },
+        "urgency": {
+          "type": "string",
+          "description": "Urgency level of the help request (Normal/Urgent)."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the image attached to the post.",
+          "format": "uri"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the post (e.g., Open, Accepted, Done, Completed)."
+        },
+        "acceptedBy": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Post) ID of the user who accepted the help request."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp of when the post was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "requesterId",
+        "title",
+        "description",
+        "category",
+        "urgency",
+        "status",
+        "createdAt"
+      ]
+    },
+    "Chat": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Chat",
+      "type": "object",
+      "description": "Represents a chat between users.",
+      "properties": {
+        "chatId": {
+          "type": "string",
+          "description": "Unique identifier for the chat."
+        },
+        "participants": {
+          "type": "array",
+          "description": "References to Users. (Relationship: User N:N Chat) Array of user IDs participating in the chat.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "messages": {
+          "type": "array",
+          "description": "Array of messages in the chat.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "chatId",
+        "participants",
+        "messages"
+      ]
+    },
+    "Message": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Message",
+      "type": "object",
+      "description": "Represents a message within a chat.",
+      "properties": {
+        "senderId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Message) ID of the user who sent the message."
+        },
+        "text": {
+          "type": "string",
+          "description": "Text content of the message."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the image attached to the message (optional).",
+          "format": "uri"
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Timestamp of when the message was sent.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "senderId",
+        "text",
+        "timestamp"
+      ]
+    },
+    "Task": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Task",
+      "type": "object",
+      "description": "Represents a task associated with a help request.",
+      "properties": {
+        "taskId": {
+          "type": "string",
+          "description": "Unique identifier for the task."
+        },
+        "postId": {
+          "type": "string",
+          "description": "Reference to Post. (Relationship: Post 1:N Task) ID of the help request post associated with the task."
+        },
+        "volunteerId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Task) ID of the user who volunteered for the task."
+        },
+        "mcqAnswers": {
+          "type": "string",
+          "description": "Answers to the multiple-choice questions asked when accepting the task."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the task (Open/Accepted/Done/Completed)."
+        },
+        "feedback": {
+          "type": "string",
+          "description": "Feedback provided by the requester after task completion."
+        },
+        "rating": {
+          "type": "number",
+          "description": "Rating given by the requester after task completion."
+        }
+      },
+      "required": [
+        "taskId",
+        "postId",
+        "volunteerId",
+        "status"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user data. Path-based ownership ensures only the user can read/write their own document.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/societies/{societyId}",
+        "definition": {
+          "entityName": "Society",
+          "schema": {
+            "$ref": "#/backend/entities/Society"
+          },
+          "description": "Stores society data.  Consider a separate collection for listing society names if needed for public discovery, segregating access control concerns.",
+          "params": [
+            {
+              "name": "societyId",
+              "description": "The unique identifier for the society."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/societies/{societyId}/posts/{postId}",
+        "definition": {
+          "entityName": "Post",
+          "schema": {
+            "$ref": "#/backend/entities/Post"
+          },
+          "description": "Stores posts within a specific society. All posts in this collection share the same society ID, enabling secure list operations.",
+          "params": [
+            {
+              "name": "societyId",
+              "description": "The unique identifier for the society."
+            },
+            {
+              "name": "postId",
+              "description": "The unique identifier for the post."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/societies/{societyId}/chats/{chatId}",
+        "definition": {
+          "entityName": "Chat",
+          "schema": {
+            "$ref": "#/backend/entities/Chat"
+          },
+          "description": "Stores chat metadata within a specific society.  Consider denormalizing participant roles here if needed.",
+          "params": [
+            {
+              "name": "societyId",
+              "description": "The unique identifier for the society."
+            },
+            {
+              "name": "chatId",
+              "description": "The unique identifier for the chat."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/societies/{societyId}/chats/{chatId}/messages/{messageId}",
+        "definition": {
+          "entityName": "Message",
+          "schema": {
+            "$ref": "#/backend/entities/Message"
+          },
+          "description": "Stores messages within a specific chat. Security rules should ensure only participants can read messages.",
+          "params": [
+            {
+              "name": "societyId",
+              "description": "The unique identifier for the society."
+            },
+            {
+              "name": "chatId",
+              "description": "The unique identifier for the chat."
+            },
+            {
+              "name": "messageId",
+              "description": "The unique identifier for the message."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/societies/{societyId}/posts/{postId}/tasks/{taskId}",
+        "definition": {
+          "entityName": "Task",
+          "schema": {
+            "$ref": "#/backend/entities/Task"
+          },
+          "description": "Stores tasks associated with a specific post.",
+          "params": [
+            {
+              "name": "societyId",
+              "description": "The unique identifier for the society."
+            },
+            {
+              "name": "postId",
+              "description": "The unique identifier for the post."
+            },
+            {
+              "name": "taskId",
+              "description": "The unique identifier for the task."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability, aligning with the core design principles. It leverages denormalization, structural segregation, and consistent access modeling to achieve these goals.\n\n*   **Authorization Independence:** The structure avoids hierarchical authorization dependencies (`get()`) by denormalizing authorization context. For example, user roles within a society are explicitly stored within the user document itself. This makes security rules straightforward and atomic.\n*   **Clarity of Intent:** The structure makes authorization intent explicit through path-based ownership (e.g., `/users/{userId}/posts/{postId}`) and standardized membership maps. The naming conventions are semantic and consistent.\n*   **QAPs (Rules are not Filters):** The structure supports secure `list` operations. Path-based ownership and segregation ensure that listing operations only return documents that the user is authorized to access.\n\nSpecifically, the structure facilitates secure `list` operations for posts by storing all posts for a given society in a single collection (`/societies/{societyId}/posts/{postId}`), and including the `societyId` on each user. This allows listing posts visible to a user with rules that ensure the `post.societyId == user.societyId` and that the user's society ID matches that of the requested post.\n\nThe chat subcollection is structured at `/societies/{societyId}/chats/{chatId}/messages/{messageId}` which allows a single rule to ensure `list` operations only return messages for authorized society members.\n\nThis design avoids complex rule logic and ensures efficient and secure data access."
+  }
+}
