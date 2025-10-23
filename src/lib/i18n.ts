@@ -44,6 +44,8 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     'nav.leaderboard': 'Leaderboard',
     'nav.profile': 'Profile',
     'nav.logout': 'Logout',
+    'nav.facilities': 'Facilities',
+    'nav.history': 'History',
 
     // Home
     'home.title': 'Community Requests',
@@ -112,6 +114,8 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     'nav.leaderboard': 'लीडरबोर्ड',
     'nav.profile': 'प्रोफ़ाइल',
     'nav.logout': 'लॉग आउट',
+    'nav.facilities': 'सुविधाएं',
+    'nav.history': 'इतिहास',
 
     'home.title': 'सामुदायिक अनुरोध',
     'home.create_request': 'मदद का अनुरोध करें',
@@ -175,6 +179,8 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     'nav.leaderboard': 'లీడర్‌బోర్డ్',
     'nav.profile': 'ప్రొఫైల్',
     'nav.logout': 'లాగ్ అవుట్',
+    'nav.facilities': 'సౌకర్యాలు',
+    'nav.history': 'చరిత్ర',
     
     'home.title': 'సంఘం అభ్యర్థనలు',
     'home.create_request': 'సహాయం అభ్యర్థించండి',

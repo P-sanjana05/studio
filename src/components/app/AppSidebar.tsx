@@ -8,6 +8,8 @@ import {
   User,
   LogOut,
   PanelLeft,
+  Building,
+  History,
 } from 'lucide-react';
 
 import {
@@ -39,6 +41,8 @@ export function AppSidebar() {
     { href: '/home', label: t('nav.home'), icon: Home },
     { href: '/requests', label: t('nav.my_requests'), icon: ClipboardList },
     { href: '/leaderboard', label: t('nav.leaderboard'), icon: Trophy },
+    { href: '/facilities', label: t('nav.facilities'), icon: Building },
+    { href: '/history', label: t('nav.history'), icon: History },
     { href: '/profile', label: t('nav.profile'), icon: User },
   ];
 
