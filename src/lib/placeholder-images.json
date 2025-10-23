@@ -1,3 +1,58 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user1",
+      "description": "A friendly-looking person smiling",
+      "imageUrl": "https://images.unsplash.com/photo-1580489944761-15a19d654956?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwZXJzb24lMjBzbWlsaW5nfGVufDB8fHx8MTc2MTE3NzU2NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person smiling"
+    },
+    {
+      "id": "user2",
+      "description": "A person waving",
+      "imageUrl": "https://images.unsplash.com/photo-1723908011917-1e0431c60098?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzb24lMjB3YXZpbmd8ZW58MHx8fHwxNzYxMTQ0ODk0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person waving"
+    },
+    {
+      "id": "user3",
+      "description": "A portrait of a person outdoors",
+      "imageUrl": "https://images.unsplash.com/photo-1600180758890-6b94519a8ba6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjExMjcwNDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user4",
+      "description": "A person looking thoughtful",
+      "imageUrl": "https://images.unsplash.com/photo-1598221860132-5eab9a635a42?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZXJzb24lMjB0aGlua2luZ3xlbnwwfHx8fDE3NjExODM0NTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person thinking"
+    },
+    {
+      "id": "user5",
+      "description": "A person with a warm expression",
+      "imageUrl": "https://images.unsplash.com/photo-1758272422000-07f4bdc8a9fd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzb24lMjBleHByZXNzaW9ufGVufDB8fHx8MTc2MTIyMDk3MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person expression"
+    },
+    {
+      "id": "user6",
+      "description": "A person laughing",
+      "imageUrl": "https://images.unsplash.com/photo-1572707691993-29c96332f6be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZXJzb24lMjBsYXVnaGluZ3xlbnwwfHx8fDE3NjEyMjA5NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person laughing"
+    },
+    {
+      "id": "post1",
+      "description": "Groceries in a bag",
+      "imageUrl": "https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxncm9jZXJpZXMlMjBiYWd8ZW58MHx8fHwxNzYxMjIwOTcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "groceries bag"
+    },
+    {
+      "id": "post2",
+      "description": "A person fixing a leaky faucet",
+      "imageUrl": "https://images.unsplash.com/photo-1615400874699-6b0b9fd6e9a0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxsZWFreSUyMGZhdWNldHxlbnwwfHx8fDE3NjEyMjA5NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "leaky faucet"
+    },
+    {
+      "id": "post3",
+      "description": "A pet dog that needs to be walked",
+      "imageUrl": "https://images.unsplash.com/photo-1587916369552-4c5b9b2fc3f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkb2clMjB3YWxraW5nfGVufDB8fHx8MTc2MTIyMDk3MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dog walking"
+    }
+  ]
 }
