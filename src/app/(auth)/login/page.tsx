@@ -22,6 +22,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/hooks/use-auth';
 import { Logo } from '@/components/Logo';
 import { useTranslation } from '@/hooks/use-translation';
+import { useEffect } from 'react';
 
 const formSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -31,7 +32,7 @@ const formSchema = z.object({
 export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
-  const { login } = useAuth();
+  const { login, user, loading, firebaseUser } = useAuth();
   const { t } = useTranslation();
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -42,20 +43,31 @@ export default function LoginPage() {
     },
   });
 
-  const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    const user = await login(values.email);
-    if (user) {
-      toast({
-        title: 'Login Successful',
-        description: `Welcome back, ${user.name || user.email}!`,
-      });
-      if (!user.name || !user.flatNumber || !user.societyId) {
-        router.push(`/setup-profile?userId=${user.id}`);
-      } else {
-        router.push('/home');
+  useEffect(() => {
+    // This effect runs after a login attempt.
+    if (!loading && firebaseUser) {
+      if (user) { // app user profile is also loaded
+        toast({
+          title: 'Login Successful',
+          description: `Welcome back, ${user.name || user.email}!`,
+        });
+        if (!user.name || !user.flatNumber || !user.societyId) {
+          router.push(`/setup-profile`);
+        } else {
+          router.push('/home');
+        }
       }
-    } else {
-      toast({
+      // If firebaseUser exists but user profile doesn't, AuthProvider will handle fetching it.
+      // The loading state will be true until it's resolved.
+    }
+  }, [firebaseUser, user, loading, router, toast]);
+
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    try {
+      await login(values.email, values.password);
+      // Don't navigate here. Let the useEffect handle it based on auth state.
+    } catch (error: any) {
+       toast({
         variant: 'destructive',
         title: 'Login Failed',
         description: 'Invalid email or password. Please try again.',
@@ -91,8 +103,8 @@ export default function LoginPage() {
               <p className="text-sm text-destructive">{form.formState.errors.password.message}</p>
             )}
           </div>
-          <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-            {form.formState.isSubmitting && (
+          <Button type="submit" className="w-full" disabled={form.formState.isSubmitting || loading}>
+            {(form.formState.isSubmitting || loading) && (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             )}
             {t('login.button')}

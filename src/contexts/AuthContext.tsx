@@ -1,105 +1,126 @@
 'use client';
 
-import { createContext, useState, useEffect, ReactNode } from 'react';
-import { User, Society } from '@/lib/types';
-import { findUserByEmail, users, updateUser, createSociety as createNewSociety } from '@/lib/data';
+import { createContext, useState, useEffect, ReactNode, useCallback } from 'react';
+import { User as AppUser, Society } from '@/lib/types';
+import { societies, createSociety as createNewSociety } from '@/lib/data';
 import { useRouter } from 'next/navigation';
+import {
+  useUser,
+  useAuth as useFirebaseAuth,
+  useFirestore,
+  initiateEmailSignIn,
+  initiateEmailSignUp,
+} from '@/firebase';
+import {
+  signOut,
+  User as FirebaseUser,
+} from 'firebase/auth';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
 
 interface AuthContextType {
-  user: User | null;
+  user: AppUser | null;
+  firebaseUser: FirebaseUser | null;
   loading: boolean;
-  login: (email: string) => Promise<User | null>;
+  login: (email: string, password: string) => Promise<void>;
   logout: () => void;
-  signup: (email: string) => Promise<User | null>;
-  updateUserProfile: (userId: string, profileData: Partial<User>) => Promise<User | null>;
+  signup: (email: string, password: string) => Promise<void>;
+  updateUserProfile: (userId: string, profileData: Partial<AppUser>) => Promise<AppUser | null>;
   createSociety: (name: string) => Promise<Society | null>;
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [appUser, setAppUser] = useState<AppUser | null>(null);
   const router = useRouter();
+  const firestore = useFirestore();
+  const auth = useFirebaseAuth();
 
+  // This hook handles the raw Firebase user and loading state
+  const { user: firebaseUser, isUserLoading, userError } = useUser();
+  const [isProfileLoading, setIsProfileLoading] = useState(true);
+
+  // This effect runs when the Firebase user object changes.
+  // It fetches the user's profile from Firestore.
   useEffect(() => {
-    const checkUser = () => {
-      try {
-        const storedUser = localStorage.getItem('neighbourly-user');
-        if (storedUser) {
-          setUser(JSON.parse(storedUser));
-        }
-      } catch (error) {
-        console.error("Failed to parse user from localStorage", error);
-        localStorage.removeItem('neighbourly-user');
-      } finally {
-        setLoading(false);
+    const fetchUserProfile = async (user: FirebaseUser) => {
+      setIsProfileLoading(true);
+      const userDocRef = doc(firestore, 'users', user.uid);
+      const userDoc = await getDoc(userDocRef);
+      if (userDoc.exists()) {
+        setAppUser({ id: userDoc.id, ...userDoc.data() } as AppUser);
+      } else {
+        // If the profile doesn't exist yet (e.g., during signup),
+        // we set a temporary profile. It'll be completed in the setup page.
+        setAppUser({
+          id: user.uid,
+          email: user.email!,
+          name: '',
+          flatNumber: '',
+          avatarUrl: `https://picsum.photos/seed/user${user.uid}/200/200`,
+          societyId: '',
+          points: 0,
+          language: 'en',
+        });
       }
+      setIsProfileLoading(false);
     };
-    checkUser();
-  }, []);
 
-  const login = async (email: string) => {
-    setLoading(true);
-    const foundUser = findUserByEmail(email);
-    if (foundUser) {
-      localStorage.setItem('neighbourly-user', JSON.stringify(foundUser));
-      setUser(foundUser);
-      setLoading(false);
-      return foundUser;
+    if (firebaseUser) {
+      fetchUserProfile(firebaseUser);
+    } else if (!isUserLoading) {
+      setAppUser(null); // No firebase user, so no app user
+      setIsProfileLoading(false);
     }
-    setLoading(false);
-    return null;
-  };
+  }, [firebaseUser, isUserLoading, firestore]);
 
-  const logout = () => {
-    localStorage.removeItem('neighbourly-user');
-    setUser(null);
+  const login = useCallback(async (email: string, password: string) => {
+    initiateEmailSignIn(auth, email, password);
+  },[auth]);
+
+  const logout = useCallback(async () => {
+    await signOut(auth);
+    setAppUser(null);
     router.push('/login');
-  };
+  }, [auth, router]);
 
-  const signup = async (email: string): Promise<User | null> => {
-    setLoading(true);
-    if (findUserByEmail(email)) {
-      setLoading(false);
-      return null; // User already exists
-    }
-    const newUser: User = {
-      id: `U${users.length + 1}`,
-      name: '',
-      email: email,
-      flatNumber: '',
-      avatarUrl: `https://picsum.photos/seed/user${users.length + 1}/200/200`,
-      societyId: '',
-      points: 0,
-      language: 'en',
+  const signup = useCallback(async (email: string, password: string): Promise<void> => {
+    initiateEmailSignUp(auth, email, password);
+  }, [auth]);
+
+  const updateUserProfile = async (userId: string, profileData: Partial<AppUser>) => {
+    setIsProfileLoading(true);
+    const userDocRef = doc(firestore, 'users', userId);
+    
+    // Fetch existing data to merge, if it exists
+    const docSnap = await getDoc(userDocRef);
+    const existingData = docSnap.exists() ? docSnap.data() : {};
+    
+    const newProfileData = {
+        ...existingData,
+        ...profileData,
     };
-    users.push(newUser);
-    // Don't log in yet, just create. Login happens after profile setup.
-    setLoading(false);
-    return newUser;
-  };
 
-  const updateUserProfile = async (userId: string, profileData: Partial<User>) => {
-    setLoading(true);
-    const updatedUser = updateUser(userId, profileData);
-     if (updatedUser) {
-      // Do not set to local storage here, wait for login
-      setUser(updatedUser);
-      setLoading(false);
-      return updatedUser;
-    }
-    setLoading(false);
-    return null;
+    await setDoc(userDocRef, newProfileData, { merge: true });
+    
+    const updatedUser = { id: userId, ...newProfileData } as AppUser;
+    setAppUser(updatedUser);
+    setIsProfileLoading(false);
+    return updatedUser;
   }
   
   const createSociety = async (name: string) => {
+    // This still uses the mock data function. 
+    // This would need to be migrated to Firestore in a subsequent step.
     const newSociety = createNewSociety(name);
     return newSociety;
   }
 
+  // The overall loading state depends on both Firebase auth and profile fetching.
+  const loading = isUserLoading || isProfileLoading;
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, signup, updateUserProfile, createSociety }}>
+    <AuthContext.Provider value={{ user: appUser, firebaseUser, loading, login, logout, signup, updateUserProfile, createSociety }}>
       {children}
     </AuthContext.Provider>
   );

@@ -22,6 +22,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/hooks/use-auth';
 import { Logo } from '@/components/Logo';
 import { useTranslation } from '@/hooks/use-translation';
+import { useEffect } from 'react';
 
 const formSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -31,7 +32,7 @@ const formSchema = z.object({
 export default function SignupPage() {
   const router = useRouter();
   const { toast } = useToast();
-  const { signup } = useAuth();
+  const { signup, firebaseUser, loading } = useAuth();
   const { t } = useTranslation();
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -42,20 +43,25 @@ export default function SignupPage() {
     },
   });
 
-  const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    const newUser = await signup(values.email);
-
-    if (newUser) {
+  useEffect(() => {
+    if (!loading && firebaseUser) {
       toast({
         title: 'Account Created',
         description: 'Please set up your profile to continue.',
       });
-      router.push(`/setup-profile?userId=${newUser.id}`);
-    } else {
+      router.push(`/setup-profile`);
+    }
+  }, [firebaseUser, loading, router, toast]);
+
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    try {
+      await signup(values.email, values.password);
+      // Let the useEffect handle redirection
+    } catch (error: any) {
       toast({
         variant: 'destructive',
         title: 'Signup Failed',
-        description: 'An account with this email already exists.',
+        description: error.message || 'An account with this email may already exist.',
       });
     }
   };
@@ -88,8 +94,8 @@ export default function SignupPage() {
               <p className="text-sm text-destructive">{form.formState.errors.password.message}</p>
             )}
           </div>
-          <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-            {form.formState.isSubmitting && (
+          <Button type="submit" className="w-full" disabled={form.formState.isSubmitting || loading}>
+            {(form.formState.isSubmitting || loading) && (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             )}
             {t('signup.button')}

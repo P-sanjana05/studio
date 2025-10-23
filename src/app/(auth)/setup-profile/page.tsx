@@ -1,11 +1,11 @@
 'use client';
 
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Loader2 } from 'lucide-react';
-import React, { useState } from 'react';
+import React, { useEffect } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -55,11 +55,9 @@ const formSchema = z.object({
 
 export default function SetupProfilePage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const { toast } = useToast();
-  const { updateUserProfile, login, createSociety } = useAuth();
+  const { firebaseUser, loading, updateUserProfile, createSociety, login } = useAuth();
   const { t } = useTranslation();
-  const userId = searchParams.get('userId');
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -76,9 +74,16 @@ export default function SetupProfilePage() {
 
   const setupType = useWatch({ control: form.control, name: 'setupType' });
 
+  // If user is not logged in, redirect to signup
+  useEffect(() => {
+    if (!loading && !firebaseUser) {
+        router.replace('/signup');
+    }
+  }, [firebaseUser, loading, router])
+
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    if (!userId) {
-      toast({ variant: 'destructive', title: 'Error', description: 'User ID not found. Please sign up again.' });
+    if (!firebaseUser) {
+      toast({ variant: 'destructive', title: 'Error', description: 'You are not logged in. Please sign up or log in.' });
       router.push('/signup');
       return;
     }
@@ -86,6 +91,7 @@ export default function SetupProfilePage() {
     let societyId: string | undefined;
 
     if (values.setupType === 'join') {
+        // This is still using mock data. This needs to be migrated to Firestore.
         const society = findSocietyByCode(values.societyCode!);
         if (!society) {
             form.setError('societyCode', { type: 'manual', message: 'Invalid society invite code.' });
@@ -93,6 +99,7 @@ export default function SetupProfilePage() {
         }
         societyId = society.id;
     } else { // Create society
+        // This is still using mock data. This needs to be migrated to Firestore.
         const newSociety = await createSociety(values.societyName!);
         if (!newSociety) {
              form.setError('societyName', { type: 'manual', message: 'Could not create society.' });
@@ -102,16 +109,17 @@ export default function SetupProfilePage() {
         toast({ title: 'Society Created!', description: `Your invite code is ${newSociety.inviteCode}`});
     }
 
-    const updatedUser = await updateUserProfile(userId, {
+    const updatedUser = await updateUserProfile(firebaseUser.uid, {
       name: values.name,
       flatNumber: values.flatNumber,
       mobileNumber: values.mobileNumber,
       societyId: societyId,
       language: values.language as LanguageCode,
+      email: firebaseUser.email, // Make sure email is persisted
+      points: 0, // Start with 0 points
     });
 
     if (updatedUser) {
-      await login(updatedUser.email); // Log the user in fully
       toast({
         title: 'Profile Updated',
         description: 'Welcome to Neighbourly!',
@@ -125,20 +133,15 @@ export default function SetupProfilePage() {
       });
     }
   };
-
-  if (!userId) {
+  
+  if (loading || !firebaseUser) {
     return (
-      <Card className="w-full max-w-sm">
-        <CardHeader>
-          <CardTitle>Error</CardTitle>
-          <CardDescription>No user ID provided. Please go back to sign up.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Button onClick={() => router.push('/signup')} className="w-full">Go to Sign Up</Button>
-        </CardContent>
-      </Card>
+        <div className="flex h-screen items-center justify-center">
+            <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
     );
   }
+
 
   return (
     <Card className="w-full max-w-md">
