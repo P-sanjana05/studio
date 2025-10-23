@@ -84,7 +84,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setLoading(true);
     const updatedUser = updateUser(userId, profileData);
      if (updatedUser) {
-      localStorage.setItem('neighbourly-user', JSON.stringify(updatedUser));
+      // Do not set to local storage here, wait for login
       setUser(updatedUser);
       setLoading(false);
       return updatedUser;
