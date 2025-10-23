@@ -49,7 +49,7 @@ export default function LoginPage() {
         title: 'Login Successful',
         description: `Welcome back, ${user.name || user.email}!`,
       });
-      if (!user.name || !user.societyId) {
+      if (!user.name || !user.flatNumber || !user.societyId) {
         router.push(`/setup-profile?userId=${user.id}`);
       } else {
         router.push('/home');
