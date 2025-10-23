@@ -3,8 +3,8 @@ import { User, Society, Post, Chat, Message } from './types';
 export let users: User[] = [
   {
     id: '1',
-    name: 'Anika Sharma',
-    email: 'anika@example.com',
+    name: 'Jane Doe',
+    email: 'jane@example.com',
     flatNumber: 'A-101',
     avatarUrl: 'https://picsum.photos/seed/user1/200/200',
     societyId: 'S1',
@@ -14,8 +14,8 @@ export let users: User[] = [
   },
   {
     id: '2',
-    name: 'Rohan Verma',
-    email: 'rohan@example.com',
+    name: 'John Smith',
+    email: 'john@example.com',
     flatNumber: 'B-204',
     avatarUrl: 'https://picsum.photos/seed/user2/200/200',
     societyId: 'S1',
@@ -25,8 +25,8 @@ export let users: User[] = [
   },
   {
     id: '3',
-    name: 'Priya Patel',
-    email: 'priya@example.com',
+    name: 'Emily Jones',
+    email: 'emily@example.com',
     flatNumber: 'C-301',
     avatarUrl: 'https://picsum.photos/seed/user3/200/200',
     societyId: 'S1',
@@ -36,7 +36,7 @@ export let users: User[] = [
   },
   {
     id: '4',
-    name: 'Sameer Khan',
+    name: 'Michael Williams',
     email: 'user@test.com', // Test user
     flatNumber: 'D-404',
     avatarUrl: 'https://picsum.photos/seed/user4/200/200',
@@ -47,7 +47,7 @@ export let users: User[] = [
   },
   {
     id: '5',
-    name: 'Sita Reddy',
+    name: 'Sarah Miller',
     email: 'sita@example.com',
     flatNumber: 'A-102',
     avatarUrl: 'https://picsum.photos/seed/user5/200/200',
@@ -111,15 +111,15 @@ export let messages: Message[] = [
     id: 'M1',
     chatId: 'C1',
     senderId: '3',
-    text: 'Hi Rohan, thanks for helping! When can you come?',
+    text: 'Hi John, thanks for helping! When can you come?',
     timestamp: new Date(Date.now() - 1 * 24 * 60 * 59 * 1000).toISOString(),
   },
   {
     id: 'M2',
     chatId: 'C1',
     senderId: '2',
-    text: "Hi Priya, I can come around 5 PM today. Does that work?",
-    translatedText: "नमस्ते प्रिया, मैं आज शाम 5 बजे के आसपास आ सकता हूँ। क्या यह चलेगा?",
+    text: "Hi Emily, I can come around 5 PM today. Does that work?",
+    translatedText: "नमस्ते एमिली, मैं आज शाम 5 बजे के आसपास आ सकता हूँ। क्या यह चलेगा?",
     isTranslated: true,
     timestamp: new Date(Date.now() - 1 * 24 * 60 * 58 * 1000).toISOString(),
   },
