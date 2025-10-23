@@ -66,10 +66,8 @@ export default function PostDetailPage() {
         setPost(updatedPost);
         setVolunteer(user);
         
-        // This is a workaround to trigger re-render on the requests page
-        const userHelping = allPosts.filter((p) => p.volunteerId === user.id);
-        
         toast({ title: "Help Accepted!", description: "You can now chat with the requester." });
+        router.push(`/requests?refresh=${Date.now()}`);
     }
   };
   
