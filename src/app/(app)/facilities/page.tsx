@@ -9,8 +9,8 @@ import { Lock, Check, Medal, Star, Crown, Loader2 } from 'lucide-react';
 const tiers = [
   {
     name: 'Tier 1 – “Helping Hero”',
-    pointsRange: '1000–2000 points',
-    pointsRequired: 1000,
+    pointsRange: '500–2000 points',
+    pointsRequired: 500,
     icon: <Medal className="h-6 w-6 text-yellow-500" />,
     rewards: [
       'Priority Parking Spot',
