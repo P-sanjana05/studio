@@ -8,7 +8,7 @@ body {
 
 @layer base {
   :root {
-    --background: 210 25% 98%;
+    --background: 210 40% 96.1%;
     --foreground: 215 20% 23%;
     --card: 210 25% 100%;
     --card-foreground: 215 20% 23%;
@@ -43,7 +43,7 @@ body {
     --sidebar-ring: 212 62% 46%;
   }
   .dark {
-    --background: 215 20% 15%;
+    --background: 215 28% 17%;
     --foreground: 210 25% 98%;
     --card: 215 20% 20%;
     --card-foreground: 210 25% 98%;
