@@ -1,11 +1,10 @@
-
 'use client';
 
 import { useAuth } from '@/hooks/use-auth';
 import { useTranslation } from '@/hooks/use-translation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { Lock, Check, Medal, Star, Crown } from 'lucide-react';
+import { Lock, Check, Medal, Star, Crown, Loader2 } from 'lucide-react';
 
 const tiers = [
   {
@@ -50,10 +49,18 @@ const tiers = [
 ];
 
 export default function FacilitiesPage() {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const { t } = useTranslation();
 
-  const points = user?.points || 0;
+  if (loading || !user) {
+    return (
+      <div className="flex h-full items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  const points = user.points;
   
   const nextTier = tiers.find(tier => points < tier.pointsRequired);
   const pointsNeeded = nextTier ? nextTier.pointsRequired - points : 0;
